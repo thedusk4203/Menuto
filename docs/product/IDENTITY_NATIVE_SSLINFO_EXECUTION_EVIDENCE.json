@@ -9548,5 +9548,14 @@
     "passed": 4572,
     "skipped": 0,
     "unexecuted_from4834_collection": 261
+  },
+  "ITR14901_current_full_regression": {
+    "evidence": "IDENTITY_ISSUER_OID_IMMUTABILITY_CORRECTION_EVIDENCE.json",
+    "passed": 4871,
+    "skips": 0,
+    "real_pg_executions": 156,
+    "native_layout_executions": 62,
+    "junit_sha256": "be5d81cccabfc649c81bdce2216643a9a2d31b126dc692c111e5abda5a555bc6",
+    "historical_full_regression_fields": "PRE_CORRECTION_HEAD_ONLY"
   }
 }

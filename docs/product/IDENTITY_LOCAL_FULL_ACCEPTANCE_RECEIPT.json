@@ -576,5 +576,13 @@
     "failures": 0,
     "skips": 0,
     "xml_sha256": "dacda7160976ffc7e6d8f7f538474f3a69424cb2c02b8f8283c9bff8d1ed32ea"
+  },
+  "receipt_scope": "HISTORICAL_REVIEWED_HEAD_40de91_ONLY",
+  "reviewed_head": "40de91b0cfbc56b308a3fcde6411e181756483cb",
+  "ITR14901_corrected_run": {
+    "evidence": "IDENTITY_ISSUER_OID_IMMUTABILITY_CORRECTION_EVIDENCE.json",
+    "passed": 4871,
+    "skips": 0,
+    "junit_sha256": "be5d81cccabfc649c81bdce2216643a9a2d31b126dc692c111e5abda5a555bc6"
   }
 }

@@ -65,7 +65,7 @@ MTR040B_AUTHORIZED_ADDITIONAL_PATCH = {
     "receipt_path": "apps/backend/tests/target_affinity_compatibility.json",
     "receipt_sha256": "61ccf6b0bb0c10bfc3979e062b7a3dc9563f6f694620bd8c706dab16ac9636b5",
     "migration_path": "apps/backend/migrations/versions/0018_identity_principal_user_sources.py",
-    "migration_sha256": "27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de",
+    "migration_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974",
 }
 
 
@@ -138,6 +138,7 @@ def assert_identity_migration_delta(root):
     assert (
         hashlib.sha256((directory / proof["filename"]).read_bytes()).hexdigest()
         == (MTR040B_AUTHORIZED_ADDITIONAL_PATCH["migration_sha256"])
+        == proof["migration_sha256"]
     )
     assignments = {
         node.targets[0].id: ast.literal_eval(node.value)

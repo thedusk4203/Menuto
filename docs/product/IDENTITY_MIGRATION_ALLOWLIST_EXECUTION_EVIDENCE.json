@@ -15,7 +15,7 @@
     "receipt_path": "apps/backend/tests/target_affinity_compatibility.json",
     "receipt_sha256": "61ccf6b0bb0c10bfc3979e062b7a3dc9563f6f694620bd8c706dab16ac9636b5",
     "migration_path": "apps/backend/migrations/versions/0018_identity_principal_user_sources.py",
-    "migration_sha256": "27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de"
+    "migration_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974"
   },
   "focused_executions": 48,
   "focused_cases": [
@@ -1057,5 +1057,21 @@
     "skips": 0,
     "failures": 0,
     "errors": 0
+  },
+  "ITR14901_correction": {
+    "reviewed_head": "40de91b0cfbc56b308a3fcde6411e181756483cb",
+    "review": "https://github.com/thedusk4203/Menuto/pull/149#issuecomment-7126342083",
+    "previous_migration_sha256": "27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de",
+    "corrected_migration_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974",
+    "execution_status": "COMPLETE_FRESH_FULL_REGRESSION_PASS",
+    "historical_receipts_below": "PRE_CORRECTION_HEAD_ONLY",
+    "full_regression": {
+      "passed": 4871,
+      "skips": 0,
+      "junit_sha256": "be5d81cccabfc649c81bdce2216643a9a2d31b126dc692c111e5abda5a555bc6"
+    },
+    "all31_inverse_mutations_passed_in_full": true,
+    "focused_passed": 55,
+    "evidence": "IDENTITY_ISSUER_OID_IMMUTABILITY_CORRECTION_EVIDENCE.json"
   }
 }

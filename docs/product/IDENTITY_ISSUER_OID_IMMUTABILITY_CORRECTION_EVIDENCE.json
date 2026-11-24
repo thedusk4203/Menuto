@@ -1,0 +1,1484 @@
+{
+  "finding": "ITR-149-01",
+  "review": "https://github.com/thedusk4203/Menuto/pull/149#issuecomment-7126342083",
+  "reviewed_head": "40de91b0cfbc56b308a3fcde6411e181756483cb",
+  "baseline": "68fcb688231460f1973077eb20140b8c5db440a2",
+  "status": "LOCAL_FULL_CORRECTION_PASS_INDEPENDENT_RE_REVIEW_PENDING",
+  "authority_rule": "ISSUER RENEW and REVOKE require actual role OID/name equal revision1 ENROLL under canonical writer lock before receipt lookup or append",
+  "deleted_original_role_revoke": "FAIL_CLOSED_42501_NO_REBIND_NO_HISTORY_FRONTIER_RECEIPT_CHANGE",
+  "compatibility": {
+    "reviewed_head": "40de91b0cfbc56b308a3fcde6411e181756483cb",
+    "previous_migration_sha256": "27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de",
+    "corrected_migration_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974",
+    "revision": "0018",
+    "down_revision": "0017",
+    "object_inventory_unchanged": true,
+    "19_contracts_unchanged": true,
+    "exports": {
+      "total": 556,
+      "baseline_unchanged": 537,
+      "additive": 19
+    },
+    "original35_package_unchanged": true,
+    "patch36_and_original_receipt_unchanged": true,
+    "frozen_runtime_migration_canonical_blobs_unchanged": 185
+  },
+  "focused": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "junit_sha256": "9a904e00d6a5415e290596c2d3d28c3af4b7220f139dedec925df9121b1de3c7",
+    "new_real_pg_cases": 6,
+    "existing_active_renewal_control": 1,
+    "inverse_architecture_historical_cases": 48,
+    "observations": [
+      {
+        "case": "test_itr015_issuer_recreated_renewal_denied",
+        "property": "ITR14901_issuer_name_reuse",
+        "value": {
+          "mutation": "drop",
+          "original_oid": 21255,
+          "replacement_oid": 21264,
+          "results": [
+            {
+              "action": "RENEW",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "ISSUER",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "ISSUER",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "BINDING",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "ENROLL",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "BINDING",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "OPERATION_GRANT",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "GRANT",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "OPERATION_GRANT",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            }
+          ]
+        }
+      },
+      {
+        "case": "test_itr016_issuer_renamed_name_reuse_denied",
+        "property": "ITR14901_issuer_name_reuse",
+        "value": {
+          "mutation": "rename",
+          "original_oid": 21267,
+          "replacement_oid": 21275,
+          "results": [
+            {
+              "action": "RENEW",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "ISSUER",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "ISSUER",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "BINDING",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "ENROLL",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "BINDING",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "REVOKE",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "OPERATION_GRANT",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            },
+            {
+              "action": "GRANT",
+              "all_rows_and_frontiers_unchanged": true,
+              "counts_after": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "counts_before": [
+                1,
+                1,
+                1,
+                1,
+                4,
+                4
+              ],
+              "kind": "OPERATION_GRANT",
+              "sequence_unchanged": true,
+              "sqlstate": "42501"
+            }
+          ]
+        }
+      },
+      {
+        "case": "test_itr032_original_oid_issuer_renewal_and_revoke",
+        "property": "ITR14901_same_oid",
+        "value": {
+          "final_counts": [
+            1,
+            3,
+            1,
+            1,
+            4,
+            6
+          ],
+          "oid": 21278,
+          "post_revoke_renewal_sqlstate": "42501",
+          "renewal_revision": 2,
+          "retry_unchanged": true,
+          "revoke_revision": 3
+        }
+      },
+      {
+        "case": "test_itr032_deleted_issuer_terminal_commands_deny",
+        "property": "ITR14901_deleted_issuer",
+        "value": [
+          {
+            "action": "RENEW",
+            "all_rows_and_frontiers_unchanged": true,
+            "counts_after": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              4
+            ],
+            "counts_before": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              4
+            ],
+            "kind": "ISSUER",
+            "sequence_unchanged": true,
+            "sqlstate": "42501"
+          },
+          {
+            "action": "REVOKE",
+            "all_rows_and_frontiers_unchanged": true,
+            "counts_after": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              4
+            ],
+            "counts_before": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              4
+            ],
+            "kind": "ISSUER",
+            "sequence_unchanged": true,
+            "sqlstate": "42501"
+          }
+        ]
+      },
+      {
+        "case": "test_itr032_retained_issuer_oid_substitution[enrollment]",
+        "property": "ITR14901_retained_substitution",
+        "value": {
+          "checker": "INCONSISTENT",
+          "fully_rehashed": true,
+          "numerical_use": "NOT_ADMITTED",
+          "original_oid": 21299,
+          "producer": "REJECTED_ROLE_REPLACEMENT",
+          "substituted_oid": 1021299,
+          "substitution": "enrollment"
+        }
+      },
+      {
+        "case": "test_itr032_retained_issuer_oid_substitution[renewal]",
+        "property": "ITR14901_retained_substitution",
+        "value": {
+          "checker": "INCONSISTENT",
+          "fully_rehashed": true,
+          "numerical_use": "NOT_ADMITTED",
+          "original_oid": 21309,
+          "producer": "REJECTED_ROLE_REPLACEMENT",
+          "substituted_oid": 1021309,
+          "substitution": "renewal"
+        }
+      }
+    ],
+    "supplemental_not_added_to_full_count": true
+  },
+  "full_regression": {
+    "status": "ONE_COMPLETE_FULL_SUITE_PASS_NOT_INDEPENDENT_APPROVAL",
+    "passed": 4871,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "baseline_main_retained": 4611,
+    "previous_reviewed_head_retained": 4865,
+    "new_correction_cases": 6,
+    "identity_additive_to_main": 260,
+    "identity_real_pg_executions": 156,
+    "real_pg_split": {
+      "source": 94,
+      "native_both_layouts": 62
+    },
+    "ITR_ID_count": 96,
+    "mandatory_pg_groups": 48,
+    "P1_P7": true,
+    "junit_sha256": "be5d81cccabfc649c81bdce2216643a9a2d31b126dc692c111e5abda5a555bc6",
+    "time_seconds": 4357.585,
+    "six_new_case_ids": [
+      "apps.backend.tests.test_postgres_identity_source::test_itr015_issuer_recreated_renewal_denied",
+      "apps.backend.tests.test_postgres_identity_source::test_itr016_issuer_renamed_name_reuse_denied",
+      "apps.backend.tests.test_postgres_identity_source::test_itr032_original_oid_issuer_renewal_and_revoke",
+      "apps.backend.tests.test_postgres_identity_source::test_itr032_deleted_issuer_terminal_commands_deny",
+      "apps.backend.tests.test_postgres_identity_source::test_itr032_retained_issuer_oid_substitution[enrollment]",
+      "apps.backend.tests.test_postgres_identity_source::test_itr032_retained_issuer_oid_substitution[renewal]"
+    ],
+    "four_unchanged_UUID_parameter_slots": [
+      {
+        "before": "apps.backend.tests.test_postgres_hierarchy_authority::test_a02_raw_sql_claimed_authority_fields_rejected[actor_user_id-5febf023-416f-4d04-8371-a35bf325ac50]",
+        "after": "apps.backend.tests.test_postgres_hierarchy_authority::test_a02_raw_sql_claimed_authority_fields_rejected[actor_user_id-a0ca7e8e-eab9-4f5b-bba6-3c61f422deb1]"
+      },
+      {
+        "before": "apps.backend.tests.test_postgres_hierarchy_authority::test_a02_raw_sql_claimed_authority_fields_rejected[reviewer_user_id-35c9add2-2d8a-4791-b663-b4ec4d8b98d7]",
+        "after": "apps.backend.tests.test_postgres_hierarchy_authority::test_a02_raw_sql_claimed_authority_fields_rejected[reviewer_user_id-fda8dd29-29a6-4e27-a17c-18fe1758f22f]"
+      },
+      {
+        "before": "apps.backend.tests.test_postgres_reference_priors::test_a01_a02_l04_raw_sql_rejects_claimed_authority[grant_event_id-15823d7d-8f7b-473f-82bc-48846659e484]",
+        "after": "apps.backend.tests.test_postgres_reference_priors::test_a01_a02_l04_raw_sql_rejects_claimed_authority[grant_event_id-7bc8875d-514c-49fe-b65e-e4656c8bce88]"
+      },
+      {
+        "before": "apps.backend.tests.test_prior_shrinkage::test_c09_provider_immutable_binding[provider_id-e86793af-32d2-4738-b326-67e4e7b53821]",
+        "after": "apps.backend.tests.test_prior_shrinkage::test_c09_provider_immutable_binding[provider_id-0b888f87-6490-4280-94b6-400da00928ca]"
+      }
+    ],
+    "UUID_comparison_scope": "Receipt-only closed list of four UUIDv4 parameter slots; no historical test, fixture or guard modified",
+    "fresh_install": {
+      "functions": [
+        {
+          "arguments": "kind text, fact jsonb, command jsonb",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "4d765e1e20a0136d8471a6d2942f99c4ed4831a2f885d99665a6bd568883ac92",
+          "language": "plpgsql",
+          "name": "_append_receipt_v1",
+          "oid": 295310,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "previous_fact jsonb, next_fact jsonb",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "a11a70b7c497924ffe5774e83517d7f3ff634f183a54504044ca1781edc9fff0",
+          "language": "plpgsql",
+          "name": "_assert_lifecycle_v1",
+          "oid": 295308,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "root_id uuid, stream_id uuid, recorded_at timestamp with time zone, effective_start timestamp with time zone, effective_end timestamp with time zone",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "5275f51cd467fbdc8788c607c0eddebc3afcbfd38bbe7e24092613b18fa9715d",
+          "language": "plpgsql",
+          "name": "_authority_at_v1",
+          "oid": 295307,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "tag text, typed_preimage jsonb",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "e4ba37471d91124b91cad984d69c25749c09d1578011b523dd04f329b75a490f",
+          "language": "plpgsql",
+          "name": "_canonical_hash_v1",
+          "oid": 295297,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "request_binding jsonb, observed_session jsonb",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "53f4287180254f3e8153ee9c9cb10a3b6d018d43cc24af6d97a4d290f80b07d8",
+          "language": "plpgsql",
+          "name": "_capture_sources_v1",
+          "oid": 295312,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "root_id uuid, binding_id uuid, grant_id uuid",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "6ac83d397540736b5dc45ba86b08fcd0026662d635dc8ac52c3df9ae4e4dc3df",
+          "language": "plpgsql",
+          "name": "_lock_frontiers_v1",
+          "oid": 295306,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "actor_oid oid",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "c2647fcfe163d2575dac8072332deb00998634b8a7d9b134ad1cfe898e82b532",
+          "language": "plpgsql",
+          "name": "_parameter_acl_facts_v1",
+          "oid": 295298,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "raw_text text, kind text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "802007bb5744c3be5e58c3b927df66026ee4865a7bc904a320f427cfc776615e",
+          "language": "plpgsql",
+          "name": "_parse_command_v1",
+          "oid": 295304,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "e74bdcbd4ad07f5473a5f5de3b5aa24568dd2ee22d2a4ea42f00d7747068a433",
+          "language": "plpgsql",
+          "name": "_reject_history_mutation_v1",
+          "oid": 295309,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "actor_oid oid, mode text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "32cf85a085f05aebb0a765195b93de3ab8af09ab8513bf93fc2e3b6eea8f8911",
+          "language": "plpgsql",
+          "name": "_safe_role_v1",
+          "oid": 295301,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "mode text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "32250daf30b7d94e925b190de6f5539a6a5f489edd6b37b9ad7fb5db6d3dd6f4",
+          "language": "plpgsql",
+          "name": "_session_fact_v1",
+          "oid": 295303,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": false
+        },
+        {
+          "arguments": "",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp"
+          ],
+          "definition_sha256": "6755184534f297113c35fd7dde356f225886e41fcdcc76e5b36c8efd379be533",
+          "language": "sql",
+          "name": "_tls_fact_v1",
+          "oid": 295299,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        },
+        {
+          "arguments": "command_text text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp",
+            "lock_timeout=1s"
+          ],
+          "definition_sha256": "c76fdfc4658c3c3a1dd3306335a93f739c67b9c8e929225c423766936e7377c2",
+          "language": "plpgsql",
+          "name": "bootstrap_root",
+          "oid": 295314,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        },
+        {
+          "arguments": "request_binding_text text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp",
+            "lock_timeout=1s"
+          ],
+          "definition_sha256": "2616649bdebda96cb7160b553cb81c4fc7118edcdda12a03c61601d32b22d2fa",
+          "language": "plpgsql",
+          "name": "capture_request_source",
+          "oid": 295318,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        },
+        {
+          "arguments": "command_text text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp",
+            "lock_timeout=1s"
+          ],
+          "definition_sha256": "f4448c22a63317f210db1c87e547ea63e20b3d5e5143361c3dbf514cccbb51d2",
+          "language": "plpgsql",
+          "name": "change_binding",
+          "oid": 295316,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        },
+        {
+          "arguments": "command_text text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp",
+            "lock_timeout=1s"
+          ],
+          "definition_sha256": "c937a3981d0c2881ef179d011e13c5b2333d5cb1638b6e3ab3a5d8ccc79c1ae2",
+          "language": "plpgsql",
+          "name": "change_issuer",
+          "oid": 295315,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        },
+        {
+          "arguments": "command_text text",
+          "configuration": [
+            "search_path=pg_catalog, menuto_identity_source, pg_temp",
+            "lock_timeout=1s"
+          ],
+          "definition_sha256": "475eaf714490e0d4cd3d553ff6a0a626cc5d42e5714e5be7cfee9d7b6d0a1c83",
+          "language": "plpgsql",
+          "name": "change_operation_grant",
+          "oid": 295317,
+          "owner": "menuto_identity_source_owner",
+          "public_execute": false,
+          "security_definer": true
+        }
+      ],
+      "production_nutrition_content": 0,
+      "revision": "0018",
+      "roles": [
+        [
+          "menuto_identity_bootstrap",
+          25583,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "menuto_identity_issuer",
+          25584,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "menuto_identity_requester",
+          25585,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "menuto_identity_source_owner",
+          25582,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "row_counts": {
+        "menuto_identity_source.command_receipts": 0,
+        "menuto_identity_source.frontiers": 0,
+        "menuto_identity_source.issuers": 0,
+        "menuto_identity_source.operation_grants": 0,
+        "menuto_identity_source.principal_bindings": 0,
+        "menuto_identity_source.roots": 0,
+        "public.affinity_feature_terms": 0,
+        "public.culinary_feature_applicabilities": 0,
+        "public.culinary_feature_applicability_slots": 0,
+        "public.culinary_feature_applicability_tiers": 0,
+        "public.culinary_feature_assignments": 0,
+        "public.culinary_feature_frontier": 1,
+        "public.culinary_feature_main_protein_support": 0,
+        "public.culinary_feature_review_terms": 0,
+        "public.culinary_feature_reviews": 0,
+        "public.culinary_requirement_bindings": 0,
+        "public.hierarchy_source_authority": 0,
+        "public.hierarchy_source_frontiers": 0,
+        "public.hierarchy_source_mutations": 0,
+        "public.hierarchy_source_principals": 0,
+        "public.hierarchy_source_providers": 0,
+        "public.hierarchy_source_revisions": 0,
+        "public.hierarchy_source_streams": 0,
+        "public.household_members": 0,
+        "public.households": 0,
+        "public.ingredient_product_maps": 0,
+        "public.ingredient_protein_assignments": 0,
+        "public.ingredient_protein_frontier": 1,
+        "public.ingredient_protein_review_terms": 0,
+        "public.ingredient_protein_reviews": 0,
+        "public.ingredient_protein_streams": 0,
+        "public.ingredients": 0,
+        "public.inventory_lot_balances": 0,
+        "public.inventory_lots": 0,
+        "public.inventory_movements": 0,
+        "public.inventory_reservation_releases": 0,
+        "public.inventory_reservations": 0,
+        "public.member_nutrition_profiles": 0,
+        "public.member_preference_declarations": 0,
+        "public.member_preference_frontiers": 0,
+        "public.member_preference_streams": 0,
+        "public.member_safety_constraints": 0,
+        "public.memberships": 0,
+        "public.nutrition_eligibility_revisions": 0,
+        "public.nutrition_facts": 0,
+        "public.nutrition_goal_revisions": 0,
+        "public.nutrition_guideline_drafts": 0,
+        "public.nutrition_guideline_publications": 0,
+        "public.nutrition_guideline_reviews": 0,
+        "public.nutrition_member_delegations": 0,
+        "public.nutrition_physiology_revisions": 0,
+        "public.nutrition_source_authority": 0,
+        "public.nutrition_source_evidence_artifacts": 0,
+        "public.nutrition_source_principals": 0,
+        "public.nutrition_source_providers": 0,
+        "public.nutrition_source_receipts": 0,
+        "public.nutrition_source_streams": 0,
+        "public.nutrition_synthesis_drafts": 0,
+        "public.nutrition_synthesis_evidence": 0,
+        "public.nutrition_synthesis_grants": 0,
+        "public.nutrition_synthesis_principal_frontiers": 0,
+        "public.nutrition_synthesis_principals": 0,
+        "public.nutrition_synthesis_providers": 0,
+        "public.nutrition_synthesis_publications": 0,
+        "public.nutrition_synthesis_receipts": 0,
+        "public.nutrition_synthesis_reviews": 0,
+        "public.nutrition_synthesis_streams": 0,
+        "public.plan_materialization_links": 0,
+        "public.plan_meal_intents": 0,
+        "public.plan_meal_participants": 0,
+        "public.plan_proposal_seals": 0,
+        "public.plan_proposals": 0,
+        "public.plan_reservation_intents": 0,
+        "public.plan_revision_reservations": 0,
+        "public.plan_revisions": 0,
+        "public.plan_validation_authorizations": 0,
+        "public.plan_workspaces": 0,
+        "public.planned_batch_allocations": 0,
+        "public.planned_cooking_batches": 0,
+        "public.planned_culinary_bindings": 0,
+        "public.planning_price_quotes": 0,
+        "public.planning_procurement_options": 0,
+        "public.preparation_transformations": 0,
+        "public.price_observations": 0,
+        "public.procurement_class_members": 0,
+        "public.procurement_classes": 0,
+        "public.recipe_combination_members": 0,
+        "public.recipe_ingredients": 0,
+        "public.recipe_portion_tiers": 0,
+        "public.recipe_rule_combinations": 0,
+        "public.recipe_tier_quantities": 0,
+        "public.recipe_variant_rules": 0,
+        "public.recipe_version_seals": 0,
+        "public.recipe_versions": 0,
+        "public.recipes": 0,
+        "public.reference_price_books": 0,
+        "public.reference_price_entries": 0,
+        "public.reference_prior_authority": 0,
+        "public.reference_prior_frontiers": 0,
+        "public.reference_prior_mutations": 0,
+        "public.reference_prior_principals": 0,
+        "public.reference_prior_providers": 0,
+        "public.reference_prior_revisions": 0,
+        "public.reference_prior_streams": 0,
+        "public.retail_legacy_option_assessments": 0,
+        "public.retail_packages": 0,
+        "public.retail_price_calibrations": 0,
+        "public.retail_products": 0,
+        "public.retailer_status_facts": 0,
+        "public.retailers": 0,
+        "public.shopping_demand_contributions": 0,
+        "public.shopping_requirement_intents": 0,
+        "public.store_regions": 0,
+        "public.users": 0
+      },
+      "table_count": 114
+    },
+    "SCRAM_TLS_execution_count": 16,
+    "correction_properties": [
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr015_issuer_recreated_renewal_denied",
+        "values": [
+          {
+            "name": "ITR14901_issuer_name_reuse",
+            "value": {
+              "mutation": "drop",
+              "original_oid": 302555,
+              "replacement_oid": 302563,
+              "results": [
+                {
+                  "action": "RENEW",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "ISSUER",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "ISSUER",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "BINDING",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "ENROLL",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "BINDING",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "OPERATION_GRANT",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "GRANT",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "OPERATION_GRANT",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr016_issuer_renamed_name_reuse_denied",
+        "values": [
+          {
+            "name": "ITR14901_issuer_name_reuse",
+            "value": {
+              "mutation": "rename",
+              "original_oid": 302566,
+              "replacement_oid": 302574,
+              "results": [
+                {
+                  "action": "RENEW",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "ISSUER",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "ISSUER",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "BINDING",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "ENROLL",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "BINDING",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "REVOKE",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "OPERATION_GRANT",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                },
+                {
+                  "action": "GRANT",
+                  "all_rows_and_frontiers_unchanged": true,
+                  "counts_after": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "counts_before": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    4,
+                    4
+                  ],
+                  "kind": "OPERATION_GRANT",
+                  "sequence_unchanged": true,
+                  "sqlstate": "42501"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr032_original_oid_issuer_renewal_and_revoke",
+        "values": [
+          {
+            "name": "ITR14901_same_oid",
+            "value": {
+              "final_counts": [
+                1,
+                3,
+                1,
+                1,
+                4,
+                6
+              ],
+              "oid": 302577,
+              "post_revoke_renewal_sqlstate": "42501",
+              "renewal_revision": 2,
+              "retry_unchanged": true,
+              "revoke_revision": 3
+            }
+          }
+        ]
+      },
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr032_deleted_issuer_terminal_commands_deny",
+        "values": [
+          {
+            "name": "ITR14901_deleted_issuer",
+            "value": [
+              {
+                "action": "RENEW",
+                "all_rows_and_frontiers_unchanged": true,
+                "counts_after": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  4,
+                  4
+                ],
+                "counts_before": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  4,
+                  4
+                ],
+                "kind": "ISSUER",
+                "sequence_unchanged": true,
+                "sqlstate": "42501"
+              },
+              {
+                "action": "REVOKE",
+                "all_rows_and_frontiers_unchanged": true,
+                "counts_after": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  4,
+                  4
+                ],
+                "counts_before": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  4,
+                  4
+                ],
+                "kind": "ISSUER",
+                "sequence_unchanged": true,
+                "sqlstate": "42501"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr032_retained_issuer_oid_substitution[enrollment]",
+        "values": [
+          {
+            "name": "ITR14901_retained_substitution",
+            "value": {
+              "checker": "INCONSISTENT",
+              "fully_rehashed": true,
+              "numerical_use": "NOT_ADMITTED",
+              "original_oid": 302598,
+              "producer": "REJECTED_ROLE_REPLACEMENT",
+              "substituted_oid": 1302598,
+              "substitution": "enrollment"
+            }
+          }
+        ]
+      },
+      {
+        "case": "apps.backend.tests.test_postgres_identity_source::test_itr032_retained_issuer_oid_substitution[renewal]",
+        "values": [
+          {
+            "name": "ITR14901_retained_substitution",
+            "value": {
+              "checker": "INCONSISTENT",
+              "fully_rehashed": true,
+              "numerical_use": "NOT_ADMITTED",
+              "original_oid": 302608,
+              "producer": "REJECTED_ROLE_REPLACEMENT",
+              "substituted_oid": 1302608,
+              "substitution": "renewal"
+            }
+          }
+        ]
+      }
+    ],
+    "classes": {
+      "apps.backend.tests.test_architecture": 48,
+      "apps.backend.tests.test_baseline": 3,
+      "apps.backend.tests.test_basis_applicability": 110,
+      "apps.backend.tests.test_candidate_feature_projection": 95,
+      "apps.backend.tests.test_candidate_grounding": 57,
+      "apps.backend.tests.test_candidate_member_tastefit": 188,
+      "apps.backend.tests.test_culinary_binding_corrections": 13,
+      "apps.backend.tests.test_culinary_features": 49,
+      "apps.backend.tests.test_culinary_grounding": 42,
+      "apps.backend.tests.test_culinary_legacy_compatibility": 5,
+      "apps.backend.tests.test_domain_contracts": 42,
+      "apps.backend.tests.test_explicit_plan_intent": 208,
+      "apps.backend.tests.test_explicit_plan_intent_architecture": 23,
+      "apps.backend.tests.test_explicit_plan_intent_preflight": 11,
+      "apps.backend.tests.test_explicit_preferences": 43,
+      "apps.backend.tests.test_feature_exposure": 75,
+      "apps.backend.tests.test_feature_repeat": 209,
+      "apps.backend.tests.test_foundation_migration": 8,
+      "apps.backend.tests.test_health": 3,
+      "apps.backend.tests.test_hierarchical_affinity": 125,
+      "apps.backend.tests.test_hierarchical_affinity_compatibility": 3,
+      "apps.backend.tests.test_hierarchical_affinity_source_replay": 43,
+      "apps.backend.tests.test_hierarchy_compatibility": 2,
+      "apps.backend.tests.test_hierarchy_policy": 56,
+      "apps.backend.tests.test_identity_migration_compatibility": 31,
+      "apps.backend.tests.test_identity_source": 57,
+      "apps.backend.tests.test_identity_source_architecture": 16,
+      "apps.backend.tests.test_inventory_contracts": 49,
+      "apps.backend.tests.test_nutrition_policy_reference_boundary": 10,
+      "apps.backend.tests.test_nutrition_resolution": 99,
+      "apps.backend.tests.test_nutrition_root_architecture": 22,
+      "apps.backend.tests.test_nutrition_root_independent_validation": 25,
+      "apps.backend.tests.test_nutrition_root_replay": 31,
+      "apps.backend.tests.test_nutrition_synthesis_acceptance": 88,
+      "apps.backend.tests.test_pareto_shortlist": 48,
+      "apps.backend.tests.test_plan_contracts": 31,
+      "apps.backend.tests.test_plan_semantic_contracts": 18,
+      "apps.backend.tests.test_policy_v2": 86,
+      "apps.backend.tests.test_policy_v2_adversarial": 55,
+      "apps.backend.tests.test_postgres_basis_applicability": 26,
+      "apps.backend.tests.test_postgres_candidate_feature_projection": 31,
+      "apps.backend.tests.test_postgres_candidate_grounding": 12,
+      "apps.backend.tests.test_postgres_candidate_member_tastefit": 42,
+      "apps.backend.tests.test_postgres_culinary_bindings": 43,
+      "apps.backend.tests.test_postgres_culinary_corrections": 13,
+      "apps.backend.tests.test_postgres_culinary_features": 83,
+      "apps.backend.tests.test_postgres_exposure": 15,
+      "apps.backend.tests.test_postgres_feature_exposure": 27,
+      "apps.backend.tests.test_postgres_feature_repeat": 13,
+      "apps.backend.tests.test_postgres_foundation": 24,
+      "apps.backend.tests.test_postgres_hierarchy_authentication": 8,
+      "apps.backend.tests.test_postgres_hierarchy_authority": 64,
+      "apps.backend.tests.test_postgres_hierarchy_classification": 17,
+      "apps.backend.tests.test_postgres_hierarchy_lifecycle": 32,
+      "apps.backend.tests.test_postgres_hierarchy_policy_parity": 16,
+      "apps.backend.tests.test_postgres_hierarchy_replay_guards": 11,
+      "apps.backend.tests.test_postgres_hierarchy_source": 4,
+      "apps.backend.tests.test_postgres_identity_native": 62,
+      "apps.backend.tests.test_postgres_identity_source": 94,
+      "apps.backend.tests.test_postgres_inventory": 54,
+      "apps.backend.tests.test_postgres_nutrition_resolution": 36,
+      "apps.backend.tests.test_postgres_nutrition_root_source": 66,
+      "apps.backend.tests.test_postgres_nutrition_synthesis": 1,
+      "apps.backend.tests.test_postgres_nutrition_synthesis_authority": 31,
+      "apps.backend.tests.test_postgres_pareto_shortlist": 11,
+      "apps.backend.tests.test_postgres_plan_semantics": 51,
+      "apps.backend.tests.test_postgres_plans": 78,
+      "apps.backend.tests.test_postgres_policy_v2": 45,
+      "apps.backend.tests.test_postgres_preference_authorship": 26,
+      "apps.backend.tests.test_postgres_preference_integrity": 59,
+      "apps.backend.tests.test_postgres_preferences": 5,
+      "apps.backend.tests.test_postgres_recipe_cooldown": 5,
+      "apps.backend.tests.test_postgres_recipe_decay": 5,
+      "apps.backend.tests.test_postgres_recipe_repeat_penalty": 5,
+      "apps.backend.tests.test_postgres_recipes": 89,
+      "apps.backend.tests.test_postgres_reference_prior_authority_extra": 8,
+      "apps.backend.tests.test_postgres_reference_priors": 112,
+      "apps.backend.tests.test_postgres_retail": 109,
+      "apps.backend.tests.test_postgres_retail_corrections": 16,
+      "apps.backend.tests.test_postgres_shared_target_tastefit": 44,
+      "apps.backend.tests.test_postgres_target_affinity": 30,
+      "apps.backend.tests.test_postgres_validation": 9,
+      "apps.backend.tests.test_postgres_validation_dependency_review": 1,
+      "apps.backend.tests.test_postgres_variant_generation": 7,
+      "apps.backend.tests.test_precision_corrections": 8,
+      "apps.backend.tests.test_prior_shrinkage": 220,
+      "apps.backend.tests.test_recent_exposure": 38,
+      "apps.backend.tests.test_recipe_contracts": 62,
+      "apps.backend.tests.test_recipe_cooldown": 45,
+      "apps.backend.tests.test_recipe_decay": 82,
+      "apps.backend.tests.test_recipe_repeat_penalty": 81,
+      "apps.backend.tests.test_reference_priors": 20,
+      "apps.backend.tests.test_retail_contracts": 68,
+      "apps.backend.tests.test_retail_semantic_corrections": 11,
+      "apps.backend.tests.test_shared_target_tastefit": 160,
+      "apps.backend.tests.test_shared_target_tastefit_architecture": 38,
+      "apps.backend.tests.test_target_affinity": 125,
+      "apps.backend.tests.test_tastefit_architecture": 62,
+      "apps.backend.tests.test_validation_canonical_review": 9,
+      "apps.backend.tests.test_validation_foundation": 59,
+      "apps.backend.tests.test_variant_generation": 48,
+      "benchmark.tests.test_foundation_regressions": 38,
+      "benchmark.tests.test_harness": 30
+    }
+  },
+  "exact_head_ci": "PENDING_NOT_CLAIMED",
+  "governance": {
+    "production_gate": "CLOSED",
+    "merged": false,
+    "frozen": false,
+    "planner_ready": false,
+    "activation_ready": false,
+    "full_MTR006_007_008": "INCOMPLETE",
+    "issues5_6_7": "OPEN",
+    "execution": "NOT_STARTED",
+    "precommit": "FAIL_CLOSED"
+  },
+  "guards": {
+    "SCRAM_TLS": "16/16 in complete suite",
+    "benchmark": "22/22",
+    "client": "10/10",
+    "python_and_web_checks": "PASS",
+    "exact_head_ci": "PENDING_NOT_CLAIMED"
+  },
+  "guard_logs_sha256": {
+    "architecture.log": "300693c0273a503d4f7779744ee9c1108255418b52c77e8895a143c649670224",
+    "benchmark.log": "aabcbd460ca4f9f22d01e7bd69e25553fc7942590c081463f86ea36126a15d36",
+    "build-web.log": "7fd113bf9b1c51d64059ba7dcb57f6003e10439d5c6e1fbebb832a9d9155c808",
+    "contracts-check.log": "d7088e534d3d30044d0b486e014d40767f8b345c8906edea26734f9b6cdf9c4e",
+    "domain.log": "63c2921e4e118c61ebece853536b32581bb5e1dcffb9363ae98c79da9f72fdc5",
+    "fixtures.log": "26e54dc174e0f5aa8920c98f794d3b06e77deb230f572e8d4eb37ef98f50ce28",
+    "imports.log": "dc7fbb967af6803b3c997888dda211ba30a1623d507fa10ef48cba723875dbde",
+    "openapi.log": "4f4058be2b6e8b5678c6c4fa3d940ca0dac0af823cbeed55991cba8b1ecc1fc2",
+    "ruff.log": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "test-client.log": "d6083a129a39e361b4b5e6cb9416fbad7ba778dfedf40ae6fa1cc097a4f0baa5",
+    "typecheck-client.log": "188f31abe80d5c023a2a133797f19afc4df20c715103eddc2cc131a35c66805f"
+  },
+  "original19": {
+    "evidence": "AUTHOR_LOCAL_BYTE_VERIFICATION_NOT_REMOTE_ORIGIN_PROOF",
+    "head_status_unchanged": true,
+    "all19_sha256_unchanged": true
+  },
+  "existing_submission_file_delta": {
+    "apps/backend/migrations/versions/0018_identity_principal_user_sources.py": {
+      "before_sha256": "27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de",
+      "after_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974"
+    },
+    "apps/backend/tests/fixtures/identity_itr_execution.json": {
+      "before_sha256": "221bc6a6efedaa05a9307f72da6a3fb1f03bf479a65d085e8af144af58aefd8a",
+      "after_sha256": "4a6e4c06c6a71c63ac96fe5e13f79a0f7c0a2535f55353f3b06e0a1206e1e19b"
+    },
+    "apps/backend/tests/fixtures/identity_source_migration_manifest.json": {
+      "before_sha256": "8c19d35449a449eb16e9cb1f1456701b22b75856946017618eabba5921b03ca4",
+      "after_sha256": "02cff9611451477dcb7059a54e3bfd28bf240e239cd74af4c97b763c4aa02ea1"
+    },
+    "apps/backend/tests/identity_compatibility_metadata.py": {
+      "before_sha256": "bfedc071c46edc6a3bf2b75d659f418d89aaeb58fc205870778aa6dacb794e4e",
+      "after_sha256": "990bd0a06079a375126bbb6b7f9d49644e4582037c9995b65b9ab5141d79642c"
+    },
+    "apps/backend/tests/test_postgres_identity_source.py": {
+      "before_sha256": "74b18b27eddd9f3f305ec459695a8f4cef3232906f00d9d331a9ab9380f823b9",
+      "after_sha256": "da5aa35c6f846c8041148d87e809f83f55b5cddacbc6e70528127e155b73e0e3"
+    },
+    "docs/product/IDENTITY_EXISTING_FILE_PATCH_LEDGER.json": {
+      "before_sha256": "6093e9891ef1a0d7c36edbdb68ea102b3581ecf532b15d61eed3906d7fdf36ae",
+      "after_sha256": "77ce459c3641e8ded43974f655371c8a465154e8fbec32811034d1601c535ec9"
+    },
+    "docs/product/IDENTITY_ITR_EXECUTED_ACCEPTANCE.json": {
+      "before_sha256": "413c38a071de6c61f605198c5faa52cde9550ee6f5ae0d18cd9a7364d76a2e1e",
+      "after_sha256": "1d80d39cce0490c332872931982d2dea3712f9c4a91d3ed1db1134e7709783d6"
+    },
+    "docs/product/IDENTITY_LOCAL_FULL_ACCEPTANCE_RECEIPT.json": {
+      "before_sha256": "26c8227e269767c8f4f214f90d3c0383c0ebe4770e2e832f0977230c59c12957",
+      "after_sha256": "d6778c98d59afa5d118a5c7fda493ae85906d6e8149f2ae141756745c0ef3795"
+    },
+    "docs/product/IDENTITY_MIGRATION_ALLOWLIST_EXECUTION_EVIDENCE.json": {
+      "before_sha256": "1784b68257ac16c4b833986d9602352970187ff8c781c2c53a01fb0cf285207d",
+      "after_sha256": "a20aac4671dc623e62f050f8f27721092553578322d2deca27003c92b637165d"
+    },
+    "docs/product/IDENTITY_NATIVE_SSLINFO_EXECUTION_EVIDENCE.json": {
+      "before_sha256": "83ebc14921956ed06c92a27a92073180083573b868394797bd1499a388789fd9",
+      "after_sha256": "74f360c0243d14ec6362577db93645a064b75b3867fd10a6a8b93011b2d6e137"
+    },
+    "docs/product/IDENTITY_PRINCIPAL_USER_ENROLLMENT_IMPLEMENTATION_EVIDENCE.md": {
+      "before_sha256": "c408b48530ae2c3557634868d32c40cbbcc1615fc1d2a6321c40a466bae16342",
+      "after_sha256": "9c7640432710aa8d503401ed8f9b35c067a31743f8c562328e1fda0bf8044b91"
+    }
+  },
+  "new_evidence_file": "IDENTITY_ISSUER_OID_IMMUTABILITY_CORRECTION_EVIDENCE.json (own bytes identified by submitted Git tree; no recursive self-hash)"
+}

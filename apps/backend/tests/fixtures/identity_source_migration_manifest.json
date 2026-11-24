@@ -31,5 +31,6 @@
     "roots"
   ],
   "public_tables": 108,
-  "revision": "0018"
+  "revision": "0018",
+  "migration_sha256": "3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974"
 }

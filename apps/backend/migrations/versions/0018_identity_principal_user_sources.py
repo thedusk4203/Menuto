@@ -1182,6 +1182,7 @@ SET search_path=pg_catalog,menuto_identity_source,pg_temp AS $f$
 DECLARE root_uuid uuid:=(command->>'root_id')::uuid; stream_uuid uuid;
  actor jsonb; stamp timestamptz; lo timestamptz; hi timestamptz; root_initial record;
  previous_fact jsonb; target jsonb; membership_fact jsonb; issuer_fact jsonb;
+ issuer_initial menuto_identity_source.issuers%ROWTYPE;
  bound_initial menuto_identity_source.principal_bindings%ROWTYPE; receipt menuto_identity_source.command_receipts%ROWTYPE;
  target_oid oid; issuer_uuid uuid; first_id uuid; appended_id uuid:=gen_random_uuid();
  ordinal bigint; revision_no bigint; command_hash text; body jsonb; body_hash text;
@@ -1228,6 +1229,16 @@ BEGIN
   IF NOT EXISTS(SELECT FROM public.users WHERE id=(command->>'user_id')::uuid) THEN
    RAISE EXCEPTION 'Identity subject unavailable' USING ERRCODE='42501'; END IF;
   SELECT oid INTO target_oid FROM pg_roles WHERE rolname=command->>'role_name';
+  -- The canonical writer lock above protects this immutable ENROLL identity read.
+  -- A terminal REVOKE also needs the original live role: missing/renamed/recreated
+  -- roles fail closed; revocation must never rebind an old stream to a new OID.
+  IF kind='ISSUER' AND command->>'action' IN ('RENEW','REVOKE') THEN
+   SELECT * INTO issuer_initial FROM menuto_identity_source.issuers i
+    WHERE i.root_id=root_uuid AND i.stream_id=stream_uuid AND i.revision=1 AND i.action='ENROLL';
+   IF issuer_initial.id IS NULL OR issuer_initial.issuer_role_oid IS DISTINCT FROM target_oid OR
+      issuer_initial.issuer_role_name IS DISTINCT FROM command->>'role_name' THEN
+    RAISE EXCEPTION 'Identity reserved issuer role mismatch' USING ERRCODE='42501'; END IF;
+  END IF;
   IF target_oid IS NULL THEN RAISE EXCEPTION 'Identity role unavailable' USING ERRCODE='42501'; END IF;
   body:=menuto_identity_source._safe_role_v1(target_oid,
     CASE WHEN kind='ISSUER' THEN 'TARGET_ISSUER' ELSE 'TARGET_REQUESTER' END);

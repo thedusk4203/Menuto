@@ -1,19 +1,14 @@
 {
   "baseline": "68fcb688231460f1973077eb20140b8c5db440a2",
-  "execution_kind": "FINAL_COMPLETE_FULL_REGRESSION_IDENTITY_CASES",
-  "tests": 254,
-  "real_postgres_executions": 150,
+  "execution_kind": "ITR14901_CORRECTED_COMPLETE_FULL_REGRESSION_IDENTITY_CASES",
+  "tests": 260,
+  "real_postgres_executions": 156,
   "required_pg_groups": 48,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
   "obligations": {
     "ITR001": [
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr001_fresh_install_and_downgrade",
-        "real_postgres": true
-      },
       {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr001_native_downgrade_ledger[menuto_prior]",
@@ -22,6 +17,11 @@
       {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr001_native_downgrade_ledger[public]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr001_fresh_install_and_downgrade",
         "real_postgres": true
       }
     ],
@@ -121,12 +121,22 @@
         "file": "apps/backend/tests/test_postgres_identity_source.py",
         "case": "test_itr015_role_recreation",
         "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr015_issuer_recreated_renewal_denied",
+        "real_postgres": true
       }
     ],
     "ITR016": [
       {
         "file": "apps/backend/tests/test_postgres_identity_source.py",
         "case": "test_itr016_role_rename",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr016_issuer_renamed_name_reuse_denied",
         "real_postgres": true
       }
     ],
@@ -138,6 +148,16 @@
       }
     ],
     "ITR018": [
+      {
+        "file": "apps/backend/tests/test_postgres_identity_native.py",
+        "case": "test_itr018_native_layout_catalog[menuto_prior]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_native.py",
+        "case": "test_itr018_native_layout_catalog[public]",
+        "real_postgres": true
+      },
       {
         "file": "apps/backend/tests/test_postgres_identity_source.py",
         "case": "test_itr018_legacy_trigger_context",
@@ -262,24 +282,9 @@
         "file": "apps/backend/tests/test_postgres_identity_source.py",
         "case": "test_itr018_privilege_graph_closure[p7_overflow]",
         "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_native.py",
-        "case": "test_itr018_native_layout_catalog[menuto_prior]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_native.py",
-        "case": "test_itr018_native_layout_catalog[public]",
-        "real_postgres": true
       }
     ],
     "ITR019": [
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr019_no_direct_source_access",
-        "real_postgres": true
-      },
       {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr019_native_isolation[menuto_prior]",
@@ -289,69 +294,14 @@
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr019_native_isolation[public]",
         "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr019_no_direct_source_access",
+        "real_postgres": true
       }
     ],
     "ITR020": [
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[public_definer]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[dynamic_sql]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[invoker_to_definer]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[body]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[owner]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[signature]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[search_path]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[acl]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[dependency]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[omission]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_shadowing_resistance[protected_public]",
-        "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_postgres_identity_source.py",
-        "case": "test_itr020_attacker_temp_view_cannot_bridge_owner",
-        "real_postgres": true
-      },
       {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr020_native_mutations[menuto_prior-extra_public]",
@@ -551,6 +501,66 @@
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr020_native_install_preconditions[public-extra_member]",
         "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[public_definer]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[dynamic_sql]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[invoker_to_definer]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[body]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[owner]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[signature]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[search_path]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[acl]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[dependency]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[omission]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_shadowing_resistance[protected_public]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr020_attacker_temp_view_cannot_bridge_owner",
+        "real_postgres": true
       }
     ],
     "ITR021": [
@@ -649,6 +659,26 @@
       {
         "file": "apps/backend/tests/test_postgres_identity_source.py",
         "case": "test_itr032_renewal_cannot_repair_past",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr032_original_oid_issuer_renewal_and_revoke",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr032_deleted_issuer_terminal_commands_deny",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr032_retained_issuer_oid_substitution[enrollment]",
+        "real_postgres": true
+      },
+      {
+        "file": "apps/backend/tests/test_postgres_identity_source.py",
+        "case": "test_itr032_retained_issuer_oid_substitution[renewal]",
         "real_postgres": true
       }
     ],
@@ -878,6 +908,66 @@
     ],
     "ITR055": [
       {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[fabricated_owner]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[removed_grant]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[omitted_inherited_edge]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[public_grant_option]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[alter_system_bit]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[forged_absence]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[unsupported_catalog]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_role_graph_reconstruction[benign_default_control]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_read_all_data]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_write_all_data]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_read_all_stats]",
+        "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr055_duplicate_native_edge_is_not_a_catalog_fact",
+        "real_postgres": false
+      },
+      {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr055_native_offline_forgeries[menuto_prior-omission]",
         "real_postgres": true
@@ -946,66 +1036,6 @@
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr055_native_offline_forgeries[public-unrelated_schema_create]",
         "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[fabricated_owner]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[removed_grant]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[omitted_inherited_edge]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[public_grant_option]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[alter_system_bit]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[forged_absence]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[unsupported_catalog]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_role_graph_reconstruction[benign_default_control]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_read_all_data]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_write_all_data]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_predefined_capability_is_denied_without_granting_it[pg_read_all_stats]",
-        "real_postgres": false
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr055_duplicate_native_edge_is_not_a_catalog_fact",
-        "real_postgres": false
       }
     ],
     "ITR056": [
@@ -1085,6 +1115,11 @@
     ],
     "ITR066": [
       {
+        "file": "apps/backend/tests/test_identity_source.py",
+        "case": "test_itr066_catalog_changes",
+        "real_postgres": false
+      },
+      {
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr066_native_coherent_transport_limit[menuto_prior]",
         "real_postgres": true
@@ -1093,11 +1128,6 @@
         "file": "apps/backend/tests/test_postgres_identity_native.py",
         "case": "test_itr066_native_coherent_transport_limit[public]",
         "real_postgres": true
-      },
-      {
-        "file": "apps/backend/tests/test_identity_source.py",
-        "case": "test_itr066_catalog_changes",
-        "real_postgres": false
       }
     ],
     "ITR067": [
@@ -1261,11 +1291,6 @@
     ],
     "ITR089": [
       {
-        "file": "apps/backend/tests/test_identity_source_architecture.py",
-        "case": "test_itr089_migration_safety",
-        "real_postgres": false
-      },
-      {
         "file": "apps/backend/tests/test_identity_migration_compatibility.py",
         "case": "test_identity_old_migration_body_mutation_rejected_by_both_guards[apps/backend/migrations/versions/0001_household_member_safety_and_measured_.py]",
         "real_postgres": false
@@ -1369,6 +1394,11 @@
         "file": "apps/backend/tests/test_identity_migration_compatibility.py",
         "case": "test_identity0018_exact_manifest_rejects_drift[body]",
         "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source_architecture.py",
+        "case": "test_itr089_migration_safety",
+        "real_postgres": false
       }
     ],
     "ITR090": [
@@ -1400,11 +1430,6 @@
       }
     ],
     "ITR094": [
-      {
-        "file": "apps/backend/tests/test_identity_source_architecture.py",
-        "case": "test_itr094_compatibility_approval",
-        "real_postgres": false
-      },
       {
         "file": "apps/backend/tests/test_identity_migration_compatibility.py",
         "case": "test_identity_patch36_exact_inverse_and_unchanged35_ledger",
@@ -1454,6 +1479,11 @@
         "file": "apps/backend/tests/test_identity_migration_compatibility.py",
         "case": "test_identity_original_receipt_mutation_rejected",
         "real_postgres": false
+      },
+      {
+        "file": "apps/backend/tests/test_identity_source_architecture.py",
+        "case": "test_itr094_compatibility_approval",
+        "real_postgres": false
       }
     ],
     "ITR095": [
@@ -1476,6 +1506,13 @@
     "tests": 223,
     "real_postgres_executions": 150
   },
-  "full_regression_passed": 4865,
-  "full_regression_skips": 0
+  "full_regression_passed": 4871,
+  "full_regression_skips": 0,
+  "historical_reviewed_head_execution": {
+    "head": "40de91b0cfbc56b308a3fcde6411e181756483cb",
+    "tests": 254,
+    "real_postgres_executions": 150,
+    "full_regression_passed": 4865,
+    "CI": 44539676681
+  }
 }

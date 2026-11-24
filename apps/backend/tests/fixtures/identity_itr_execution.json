@@ -45,9 +45,11 @@
       "apps/backend/tests/test_postgres_identity_source.py::test_itr014_set_session_authorization_spoofing"
     ],
     "ITR015": [
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr015_issuer_recreated_renewal_denied",
       "apps/backend/tests/test_postgres_identity_source.py::test_itr015_role_recreation"
     ],
     "ITR016": [
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr016_issuer_renamed_name_reuse_denied",
       "apps/backend/tests/test_postgres_identity_source.py::test_itr016_role_rename"
     ],
     "ITR017": [
@@ -102,7 +104,10 @@
       "apps/backend/tests/test_postgres_identity_source.py::test_itr031_credential_expiry_and_reset"
     ],
     "ITR032": [
-      "apps/backend/tests/test_postgres_identity_source.py::test_itr032_renewal_cannot_repair_past"
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr032_deleted_issuer_terminal_commands_deny",
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr032_original_oid_issuer_renewal_and_revoke",
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr032_renewal_cannot_repair_past",
+      "apps/backend/tests/test_postgres_identity_source.py::test_itr032_retained_issuer_oid_substitution"
     ],
     "ITR033": [
       "apps/backend/tests/test_postgres_identity_source.py::test_itr033_future_effective_renewal"

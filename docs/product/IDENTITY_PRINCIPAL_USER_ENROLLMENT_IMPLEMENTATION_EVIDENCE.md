@@ -1,6 +1,6 @@
 # Identity principal-to-User enrollment — implementation evidence
 
-**STRUCTURAL / TEST_ONLY — LOCAL FULL ACCEPTANCE PASS / IMPLEMENTATION REVIEW CANDIDATE / INDEPENDENT REVIEW PENDING / NOT MERGED / NOT FROZEN / PRODUCTION GATE CLOSED**
+**STRUCTURAL / TEST_ONLY — ITR-149-01 CORRECTION LOCAL FULL PASS / INDEPENDENT RE-REVIEW PENDING / NOT MERGED / NOT FROZEN / PRODUCTION GATE CLOSED**
 
 This is author-executed implementation evidence, not independent security approval, live deployment,
 current-authorization admission or a structural freeze. No production migration was run.
@@ -127,7 +127,7 @@ retained-vs-fresh controls execute in real PG18.4. No new observer session/epoch
 in runtime. AVAILABLE_AT_RETAINED_CUT/CONSISTENT means historical retained consistency only, not
 current authorization. Full-source fingerprint binds the complete retained sources/capture frame.
 
-## Executed acceptance and compatibility
+## Original reviewed-head acceptance and compatibility (historical)
 
 One complete fresh regression run executed **4,865 passed /0 failures /0 errors /0 skips**:
 **4,611 retained baseline +254 additive Identity executions**. This is one completed run from
@@ -262,3 +262,58 @@ production scientific content, solver or downstream implementation is authorized
 - `IdentityCaptureFailureV1`
 - `IdentitySourceCheckV1`
 - `AuthenticatedPlanIntentInspectionV1`
+
+
+## ITR-149-01 — issuer role identity correction
+
+Independent review [7126342083](https://github.com/thedusk4203/Menuto/pull/149#issuecomment-7126342083)
+identified that the SQL writer could renew a stream using a recreated issuer role's new OID,
+while both retained-source readers already rejected that history. The original reviewed head
+`40de91b0cfbc56b308a3fcde6411e181756483cb` and its 4,865-test CI remain historical evidence only.
+A real PostgreSQL 18.4 regression reproduced the precise defect before the migration change:
+bootstrap RENEW unexpectedly succeeded after issuer drop/recreation. No production source was used.
+
+The corrected `_append_receipt_v1` reads the issuer's revision-1 ENROLL row under the existing
+canonical writer lock, then compares its actual OID/name with the current catalog-resolved target.
+RENEW and REVOKE reject missing/substituted identity with SQLSTATE **42501**, before idempotency
+receipt lookup, sequence allocation, lifecycle append or frontier movement. Authority interval
+coverage, CAS and successful same-identity retries retain their existing rules. The producer and
+independent Validation journal evaluators are unchanged; neither delegates its decision to the other.
+
+Terminal revocation does not manufacture a replacement identity. If the original role is deleted,
+renamed or its old name belongs to a different OID, bootstrap REVOKE fails closed with 42501 and
+leaves the stream untouched. A live original OID/name supports ordinary terminal REVOKE; a later
+RENEW remains denied. No administrative bypass or deleted-role rebinding is introduced. Existing
+late lifecycle failures may leave PostgreSQL sequence gaps because `nextval` is nontransactional;
+that pre-existing behavior is distinct from source-row/frontier/receipt rollback. Identity mismatch
+is rejected earlier and does not allocate a sequence value.
+
+[Correction execution and compatibility evidence](IDENTITY_ISSUER_OID_IMMUTABILITY_CORRECTION_EVIDENCE.json)
+records **55 focused passes / 0 skips**, including six new real-PG cases under ITR015/ITR016/ITR032,
+the existing active-interval same-OID renewal control, 31 inverse/mutation checks, 16 architecture
+checks and the unchanged historical MTR-040B guard. The six new executions cover:
+
+| Case | Expected verified result |
+|---|---|
+| Issuer drop/recreate, same name/new OID | RENEW and REVOKE 42501; fresh binding/grant mutation and old-receipt retry also denied |
+| Issuer rename plus old-name reuse | Same denial; original OID under renamed login cannot use its old authority |
+| Original OID/name scheduled renewal | Revision 2 accepted, exact retry unchanged; original-role REVOKE terminal; retained checker consistent/non-admitting |
+| Deleted original issuer, no replacement | RENEW and REVOKE 42501; no fabricated terminal identity |
+| Fully rehashed ENROLL OID substitution | Producer rejects role replacement; independent checker INCONSISTENT/NOT_ADMITTED |
+| Fully rehashed RENEW OID substitution | Same semantic rejection after chain, directory and source hashes are repaired |
+
+The failed identity operations retain exact counts `(roots, issuers, bindings, grants, frontiers,
+receipts) = (1,1,1,1,4,4)` before/after, plus equality of all retained source rows/frontier bodies.
+Captured native OIDs, SQLSTATE and rollback observations are retained per executed test property.
+The positive renewal/revoke control ends at `(1,3,1,1,4,6)` as expected.
+
+Only the new additive migration body/pins and Identity-owned tests/evidence are corrected.
+Migration revision0018, six tables/five entries/four NOLOGIN groups, both approved native sslinfo
+layouts and their selected TLS grant pair remain unchanged. No contract/export change is made.
+The original 35-file exception package, patch36's one-line historical insertion and historical
+compatibility receipts remain unchanged. The Identity-owned migration pin and exact test-only
+manifest now require SHA256 `3d98395cf6fe93fb91bea230504e162886a2215afd3d2e41e7b9948cca68b974`,
+replacing the earlier reviewed-body pin `27282e130042a202da2fee1c4e1d05dc97c2512c3dea9f380d4af8696659d7de`.
+Original0001–0017 bytes and historical hash baselines are not rewritten.
+
+The corrected fresh complete regression executed **4,871 passed /0 failures /0 errors /0 skips**: all4,865 previous reviewed-head tests retained +six new PG cases; equivalently4,611 main baseline +260 Identity additions. This single full run contains **156 actual Identity PG executions (94 source +62 native)**, all96 ITR IDs, all48 PG groups and P1–P7. It includes both native sslinfo layouts, all historical guards/mutations and SCRAM/TLS16/16. Benchmark22/22, client10/10, Ruff, architecture/import, OpenAPI/domain/fixture guards, client typecheck and web build separately PASS. The55 focused passes are not added to the4,871 total. No new exact-head CI PASS is claimed before the corrected head is submitted; the PR correction receipt records that later run.

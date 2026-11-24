@@ -1393,3 +1393,278 @@ def test_itr018_privilege_graph_closure(identity_scenario, case):  # noqa: F811
                 pass
             admin.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(other)))
             admin.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(other)))
+
+
+# ITR-149-01: issuer streams reserve the original actual role, not a reusable name.
+def _issuer_source_state(s):
+    with s.connect() as db:
+        state = {}
+        for name in (
+            "roots",
+            "issuers",
+            "principal_bindings",
+            "operation_grants",
+            "frontiers",
+            "command_receipts",
+        ):
+            state[name] = db.execute(
+                sql.SQL(
+                    "SELECT coalesce(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text),"
+                    "'[]'::jsonb) FROM menuto_identity_source.{} t"
+                ).format(sql.Identifier(name))
+            ).fetchone()[0]
+        state["recorded_order"] = db.execute(
+            "SELECT last_value,is_called FROM menuto_identity_source.recorded_order"
+        ).fetchone()
+    return state
+
+
+def _issuer_scheduled_renewal(s):
+    from datetime import datetime, timedelta
+
+    start = datetime.fromisoformat(s.commands["ISSUER"]["effective"]["end"])
+    return _renew_or_revoke(
+        s,
+        "ISSUER",
+        "RENEW",
+        effective=dict(
+            version=1,
+            mode="SCHEDULED",
+            start=start.isoformat(),
+            end=(start + timedelta(hours=1)).isoformat(),
+        ),
+    )
+
+
+def _assert_issuer_identity_denial(s, body, state, *, message=None):
+    with pytest.raises(psycopg.errors.InsufficientPrivilege, match=message) as error:
+        s.append(body)
+    assert error.value.sqlstate == "42501"
+    assert _issuer_source_state(s) == state
+    return dict(
+        action=body["action"],
+        kind=body["kind"],
+        sqlstate=error.value.sqlstate,
+        counts_before=[
+            len(state[n])
+            for n in (
+                "roots",
+                "issuers",
+                "principal_bindings",
+                "operation_grants",
+                "frontiers",
+                "command_receipts",
+            )
+        ],
+        counts_after=list(s.counts()),
+        all_rows_and_frontiers_unchanged=True,
+        sequence_unchanged=True,
+    )
+
+
+def _issuer_name_reuse(s, mutation, record_property):
+    before = _issuer_source_state(s)
+    renamed = "itr_original_issuer_" + uuid4().hex[:12]
+    with s.connect() as db:
+        oid = db.execute(
+            "SELECT oid FROM pg_roles WHERE rolname=%s", (s.roles["issuer"],)
+        ).fetchone()[0]
+        if mutation == "drop":
+            db.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(s.roles["issuer"])))
+        else:
+            db.execute(
+                sql.SQL("ALTER ROLE {} RENAME TO {}").format(
+                    sql.Identifier(s.roles["issuer"]), sql.Identifier(renamed)
+                )
+            )
+        try:
+            db.execute(
+                sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(
+                    sql.Identifier(s.roles["issuer"]), sql.Literal(s.credentials["issuer"])
+                )
+            )
+            db.execute(
+                sql.SQL(
+                    "GRANT menuto_identity_issuer TO {} WITH INHERIT TRUE,SET FALSE,ADMIN FALSE"
+                ).format(sql.Identifier(s.roles["issuer"]))
+            )
+            new_oid = db.execute(
+                "SELECT oid FROM pg_roles WHERE rolname=%s", (s.roles["issuer"],)
+            ).fetchone()[0]
+            assert new_oid != oid
+            results = []
+            for body in (_issuer_scheduled_renewal(s), _renew_or_revoke(s, "ISSUER")):
+                results.append(
+                    _assert_issuer_identity_denial(
+                        s, body, before, message="Identity reserved issuer role mismatch"
+                    )
+                )
+            # Both fresh mutations and old idempotent receipts require the original issuer.
+            for kind in ("BINDING", "OPERATION_GRANT"):
+                for body in (_renew_or_revoke(s, kind), s.commands[kind]):
+                    results.append(
+                        _assert_issuer_identity_denial(
+                            s, body, before, message="Identity active issuer required"
+                        )
+                    )
+            # Renaming never lets the original OID authorize itself under its new name either.
+            if mutation == "rename":
+                with s.connect("issuer", user=renamed) as actor:
+                    with pytest.raises(psycopg.errors.InsufficientPrivilege) as error:
+                        actor.execute(
+                            "SELECT menuto_identity_source.change_binding(%s)",
+                            (json.dumps(_renew_or_revoke(s, "BINDING")),),
+                        )
+                    assert error.value.sqlstate == "42501"
+                assert _issuer_source_state(s) == before
+            record_property(
+                "ITR14901_issuer_name_reuse",
+                json.dumps(
+                    dict(
+                        mutation=mutation,
+                        original_oid=oid,
+                        replacement_oid=new_oid,
+                        results=results,
+                    ),
+                    sort_keys=True,
+                ),
+            )
+        finally:
+            if mutation == "rename":
+                db.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(renamed)))
+
+
+def test_itr015_issuer_recreated_renewal_denied(identity_scenario, record_property):  # noqa: F811
+    _issuer_name_reuse(identity_scenario, "drop", record_property)
+
+
+def test_itr016_issuer_renamed_name_reuse_denied(identity_scenario, record_property):  # noqa: F811
+    _issuer_name_reuse(identity_scenario, "rename", record_property)
+
+
+def test_itr032_original_oid_issuer_renewal_and_revoke(identity_scenario, record_property):  # noqa: F811
+    s = identity_scenario
+    original = _checked(s)
+    receipt = s.append(_issuer_scheduled_renewal(s))
+    retained = _checked(s)
+    rows = retained["issuer_history"]
+    assert len(rows) == 2 and rows[0]["target_role"] == rows[1]["target_role"]
+    assert receipt["revision"] == 2
+    state = _issuer_source_state(s)
+    assert s.append(s.commands["ISSUER"]) == receipt
+    assert _issuer_source_state(s) == state
+    revoked = s.append(_renew_or_revoke(s, "ISSUER"))
+    assert revoked["revision"] == 3
+    negative = s.capture()
+    assert negative["outcome"] == "UNAVAILABLE" and negative["reason"] == "ISSUER_REVOKED"
+    assert check_identity_source_v1(negative, s.raw).decision == "CONSISTENT"
+    assert check_identity_source_v1(original, s.raw).decision == "CONSISTENT"
+    assert validate_identity_source_v1(negative, s.raw).outcome == "UNAVAILABLE"
+    state = _issuer_source_state(s)
+    with pytest.raises(psycopg.errors.InsufficientPrivilege) as error:
+        s.append(
+            _renew_or_revoke(
+                s,
+                "ISSUER",
+                "RENEW",
+                effective=dict(
+                    version=1,
+                    mode="SCHEDULED",
+                    start=rows[1]["effective_end"],
+                    end=s.commands["ROOT"]["effective"]["end"],
+                ),
+            )
+        )
+    assert error.value.sqlstate == "42501"
+    # Existing terminal-lifecycle rejection occurs after nextval; PostgreSQL sequences
+    # may have gaps on rollback. No source row, receipt or frontier may change.
+    after = _issuer_source_state(s)
+    assert {k: v for k, v in after.items() if k != "recorded_order"} == {
+        k: v for k, v in state.items() if k != "recorded_order"
+    }
+    record_property(
+        "ITR14901_same_oid",
+        json.dumps(
+            dict(
+                oid=rows[0]["target_role"]["role_oid"],
+                renewal_revision=2,
+                revoke_revision=3,
+                retry_unchanged=True,
+                post_revoke_renewal_sqlstate=error.value.sqlstate,
+                final_counts=list(s.counts()),
+            ),
+            sort_keys=True,
+        ),
+    )
+
+
+def test_itr032_deleted_issuer_terminal_commands_deny(identity_scenario, record_property):  # noqa: F811
+    s = identity_scenario
+    state = _issuer_source_state(s)
+    with s.connect() as db:
+        db.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(s.roles["issuer"])))
+        try:
+            results = [
+                _assert_issuer_identity_denial(s, body, state)
+                for body in (_issuer_scheduled_renewal(s), _renew_or_revoke(s, "ISSUER"))
+            ]
+            record_property("ITR14901_deleted_issuer", json.dumps(results, sort_keys=True))
+        finally:
+            # TEST_ONLY fixture cleanup only; no source enrollment or renewed authority.
+            db.execute(sql.SQL("CREATE ROLE {} NOLOGIN").format(sql.Identifier(s.roles["issuer"])))
+
+
+@pytest.mark.parametrize("substitution", ("enrollment", "renewal"))
+def test_itr032_retained_issuer_oid_substitution(
+    identity_scenario,  # noqa: F811
+    substitution,
+    record_property,
+):
+    from identity_source_fixtures import rehash
+
+    s = identity_scenario
+    s.append(_issuer_scheduled_renewal(s))
+    original = _checked(s)
+    forged = copy.deepcopy(original)
+    row = forged["issuer_history"][0 if substitution == "enrollment" else 1]
+    original_oid = row["target_role"]["role_oid"]
+    row["target_role"]["role_oid"] = original_oid + 1000000
+    # Repair every chain/hash and directory after mutation: rejection must be semantic.
+    prior = {}
+    for fact in sorted(
+        [
+            f
+            for key in ("root_history", "issuer_history", "binding_history", "grant_history")
+            for f in forged[key]
+        ],
+        key=lambda f: f["recorded_order"],
+    ):
+        key = (fact["stream_kind"], fact["stream_id"])
+        if key in prior:
+            fact["previous_fact_fingerprint"] = prior[key]
+        fact["fact_fingerprint"] = h(
+            "identity.fact.v1", {k: v for k, v in fact.items() if k != "fact_fingerprint"}
+        )
+        prior[key] = fact["fact_fingerprint"]
+    rehash(forged)
+    with pytest.raises(ValueError, match="Role replacement"):
+        validate_identity_source_v1(forged, s.raw)
+    report = check_identity_source_v1(forged, s.raw)
+    assert report.decision == "INCONSISTENT" and report.reconstructed_outcome is None
+    assert report.numerical_use == "NOT_ADMITTED"
+    assert check_identity_source_v1(original, s.raw).decision == "CONSISTENT"
+    record_property(
+        "ITR14901_retained_substitution",
+        json.dumps(
+            dict(
+                substitution=substitution,
+                original_oid=original_oid,
+                substituted_oid=row["target_role"]["role_oid"],
+                fully_rehashed=True,
+                producer="REJECTED_ROLE_REPLACEMENT",
+                checker=report.decision,
+                numerical_use=report.numerical_use,
+            ),
+            sort_keys=True,
+        ),
+    )
